@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Campus Lost & Found</title>
+  <style>
+    body {font-family: Arial; background: #f8f9fa; margin: 20px;}
+    h1 {text-align:center;}
+    .form-section {background:#e3f2fd;padding:15px;margin:15px auto;width:400px;border-radius:8px;}
+    input,textarea {width:95%;padding:8px;margin:5px 0;border-radius:4px;border:1px solid #ccc;}
+    button {background:#007BFF;color:white;padding:8px 15px;border:none;border-radius:4px;cursor:pointer;}
+    button:hover {background:#0056b3;}
+    .nav {text-align:center;margin-bottom:20px;}
+    .nav a {margin:0 10px;color:#007BFF;text-decoration:none;}
+    .nav a:hover {text-decoration:underline;}
+  </style>
+</head>
+<body>
+  <h1>Campus Lost & Found</h1>
+  <div class="nav">
+    <a href="/lost">View Lost Items</a> | <a href="/found">View Found Items</a>
+  </div>
+
+  <div class="form-section">
+    <h2>Report Lost Item</h2>
+    <form action="/report_lost" method="post" enctype="multipart/form-data">
+      <input type="text" name="title" placeholder="Item Title" required><br>
+      <textarea name="description" placeholder="Description" required></textarea><br>
+      <input type="text" name="location" placeholder="Location Last Seen" required><br>
+      <input type="file" name="image" accept="image/*"><br>
+      <button type="submit">Submit Lost Item</button>
+    </form>
+  </div>
+
+  <div class="form-section">
+    <h2>Report Found Item</h2>
+    <form action="/report_found" method="post" enctype="multipart/form-data">
+      <input type="text" name="title" placeholder="Item Title" required><br>
+      <textarea name="description" placeholder="Description" required></textarea><br>
+      <input type="text" name="location" placeholder="Location Found" required><br>
+      <input type="file" name="image" accept="image/*"><br>
+      <button type="submit">Submit Found Item</button>
+    </form>
+  </div>
+</body>
+</html>
